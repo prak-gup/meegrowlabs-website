@@ -132,7 +132,6 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
   <a href="#rules">Rules</a>
   <a href="#questions">Questions for you</a>
   <a href="#arch">Architecture</a>
-  <a href="#build">Build options</a>
   <a href="#data">Data &amp; states</a>
   <a href="#security">Security</a>
   <a href="#phases">Phases</a>
@@ -298,27 +297,8 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
  </div>
 </section>
 
-<!-- BUILD -->
-<section id="build" class="alt">
- <div class="wrap">
-  <h2 class="r">Build options: what exists already</h2>
-  <p class="lede r">We looked at open-source projects and Indian products before deciding what to write ourselves.</p>
-  <div class="tbl r"><table>
-   <tr><th>Option</th><th>What it gives</th><th>What's missing for us</th></tr>
-   <tr><td><b>Cal.com</b> (open source, self-hostable scheduler)</td><td>Mature per-person availability, booking pages, reschedule/cancel links, workflows. Markets itself to telehealth startups.</td><td>A scheduler, not a clinical system: no case file, reports, consent, opinions. Video, Indian payments and WhatsApp would be add-ons.</td></tr>
-   <tr><td><b>Ottehr</b> (open-source EHR on Oystehr)</td><td>Patient intake app with booking, check-in and telemedicine calls; staff EHR with queues.</td><td>US-built (US clinics, insurance, US hosting by default); runs on a paid backend service. Heavy for four doctors.</td></tr>
-   <tr><td><b>Medplum</b> (open-source FHIR platform)</td><td>Healthcare data platform with scheduling operations (beta through 2026), auth, audit.</td><td>A platform for engineering teams; we'd still build every screen. Good later if we need FHIR/ABDM records.</td></tr>
-   <tr><td><b>CARE by Open Healthcare Network</b> (Indian, MIT licence)</td><td>FHIR EMR, ABDM integration, AI voice scribe. A recognised digital public good.</td><td>Built for hospitals and public health, not consumer booking and payments.</td></tr>
-   <tr><td><b>OpenEMR + Jitsi module</b></td><td>Classic open-source EMR; a community module adds Jitsi video visits.</td><td>Dated interface; module is early-stage; no consumer booking.</td></tr>
-   <tr><td><b>Ready-made Indian SaaS</b> (Eka Care for doctors, Practo)</td><td>Fast: profiles, e-prescriptions, EkaScribe AI notes (now picked by NHA for public facilities).</td><td>Their brand and marketplace, not yours; little control over the AI assistant, pricing abroad or the patient journey.</td></tr>
-   <tr><td class="rec"><b>Recommended: thin custom app</b></td><td class="rec">Our own booking, case file and doctor app; borrow proven parts: open-source video (LiveKit or Jitsi) hosted in India, Razorpay, a WhatsApp BSP, a mature speech-to-text model, Claude for intake and drafting.</td><td class="rec">More build work up front than SaaS. In return we own the patient journey, the data stays in India, and the same app can carry a 40-doctor Uttarakhand panel.</td></tr>
-  </table></div>
-  <div class="ok r">We'll keep the data in a FHIR-friendly shape (Patient, Practitioner, Schedule, Slot, Appointment, DocumentReference, Consent) so ABDM linking or a move to Medplum later is a migration, not a rewrite.</div>
- </div>
-</section>
-
 <!-- DATA -->
-<section id="data">
+<section id="data" class="alt">
  <div class="wrap">
   <h2 class="r">Data model and booking states</h2>
   <div class="grid2">
@@ -345,7 +325,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
 </section>
 
 <!-- SECURITY -->
-<section id="security" class="alt">
+<section id="security">
  <div class="wrap">
   <h2 class="r">Security and privacy checklist</h2>
   <div class="grid2">
@@ -356,7 +336,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
 </section>
 
 <!-- PHASES -->
-<section id="phases">
+<section id="phases" class="alt">
  <div class="wrap">
   <h2 class="r">Build in three phases</h2>
   <p class="lede r">Each phase is usable on its own. Timings are estimates once the flow is agreed; the cost estimate follows separately.</p>
@@ -369,7 +349,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
 </section>
 
 <!-- ADDED -->
-<section id="added" class="alt">
+<section id="added">
  <div class="wrap">
   <h2 class="r">What we've added to the first discussion</h2>
   <p class="lede r">Things that weren't in the first conversation but that the research says we need.</p>
@@ -390,25 +370,13 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
 </section>
 
 <!-- RESEARCH -->
-<section id="research">
+<section id="research" class="alt">
  <div class="wrap">
   <h2 class="r">How others do it</h2>
   <div class="grid2">
    <div class="card r"><h4>Hospital second-opinion programmes</h4><p>Medanta: register, upload reports, a specialist reviews and sends a plan in about two days. Medigence (international): orthopaedic review at about USD 200 with a written opinion and a 20-minute video call. Cancer clinics in India offer written opinions from ₹950 or free as lead generation for treatment.</p></div>
    <div class="card r"><h4>What the market tells us</h4><p>The common pattern is: upload reports → specialist reviews → written opinion, with video as an add-on. Most Indian programmes are run by hospitals to bring in surgical patients. An independent panel of senior doctors, fast and personal, with family members able to join from abroad, is a different offer.</p></div>
   </div>
-  <h3 class="r">Sources</h3>
-  <ul class="src r">
-   <li>Telemedicine Practice Guidelines 2020, MoHFW: <a href="https://covid19dashboard.mohfw.gov.in/pdf/Telemedicine.pdf">PDF</a>; AIIMS <a href="https://aiims.edu/images/pdf/notice/FAQ_Telemedicine.pdf">FAQ</a>; <a href="https://www.ibanet.org/article/15234243-B534-45F6-B303-4919CFE9A2DC">IBA summary</a></li>
-   <li>DPDP Rules 2025: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655">PIB backgrounder</a>; <a href="https://kpmg.com/in/en/insights/2025/12/the-privacy-prescription-impact-of-dpdp-act-and-rules-in-healthcare-and-life-sciences-sector.html">KPMG on healthcare</a>; <a href="https://www.taxmann.com/post/blog/analysis-indias-dpdp-act-and-rules/">Taxmann timeline</a></li>
-   <li>UK remote practice: <a href="https://www.cqc.org.uk/about-us/our-partnerships/gmc-annex-4-potential-illegal-practice-scenarios-inform-decision-making-gmc">CQC/GMC illegal-practice scenarios</a>; <a href="https://www.gmc-uk.org/registration-and-licensing/our-registers/a-guide-to-our-registers/illegal-medical-practice">GMC on unregistered practice</a>; <a href="https://cms.law/en/gbr/legal-updates/navigating-the-regulatory-labyrinth-of-online-prescribing">CMS on online prescribing</a></li>
-   <li>Open source: <a href="https://cal.com/workflows/workflows-for-telemedicine-startups">Cal.com for telemedicine</a>; <a href="https://github.com/masslight/ottehr">Ottehr</a>; <a href="https://www.medplum.com/products/scheduling">Medplum scheduling</a>; <a href="https://github.com/ohcnetwork">Open Healthcare Network (CARE)</a>; <a href="https://packagist.org/packages/alexandrududuman/oe-module-openvisit">OpenEMR OpenVisit (Jitsi)</a></li>
-   <li>Video: <a href="https://webrtc.ventures/successes/self-hosted-telehealth-video-calling-jitsi/">self-hosted Jitsi for telehealth</a>; <a href="https://community.livekit.io/t/question-about-livekit-observability-recording-and-data-residency-in-india/1385">LiveKit and India data residency</a></li>
-   <li>AI scribe: <a href="https://www.digitalhealthnews.com/ekacare-partners-with-nha-to-deploy-ambient-ai-voice-scribe-for-public-healthcare-doctors">EkaCare selected by NHA for AI voice scribe</a></li>
-   <li>WhatsApp in healthcare: <a href="https://www.ycloud.com/blog/whatsapp-api-healthcare-appointment-operations">appointment operations guide</a>; <a href="https://whautomate.com/whatsapp-marketing-for-clinics/">what clinics can and can't send</a></li>
-   <li>Payments: <a href="https://razorpay.com/accept-international-payments">Razorpay international payments</a></li>
-   <li>Second-opinion programmes: <a href="https://www.medanta.org/second-opinion">Medanta</a>; <a href="https://medigence.com/products/second-opinion/speciality/orthopaedic">Medigence orthopaedic</a>; <a href="https://www.cioncancerclinics.com/targeted-therapy/online-second-opinion-cancer-india/">CION Cancer Clinics</a></li>
-  </ul>
   <p class="src">This is a planning document, not legal advice. Items marked "to confirm" need a lawyer or CA before launch.</p>
  </div>
 </section>
