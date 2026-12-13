@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Second Opinion service: how it will work (draft for doctors)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fcfaf4;--ink:#103832;--deep:#083c34;--sage:#e6eddf;--leaf:#e0efc6;--accent:#c8553d;--mute:#4f6b64;--line:#d4ddd0;--warn:#fbeee9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:.4em}
+h3{font-size:22px;margin:1.6em 0 .4em}
+p{margin:.6em 0}
+a{color:var(--deep)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.read{max-width:70ch}
+header.top{background:var(--deep);color:#f3f1e8;padding:64px 0 54px;position:relative;overflow:hidden}
+header.top .tag{display:inline-block;font-size:14px;background:rgba(255,255,255,.1);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+header.top p{color:#cfe0d6;max-width:62ch;font-size:18px}
+.ecg{position:absolute;left:0;right:0;bottom:8px;width:100%;height:60px;opacity:.35}
+.ecg path{stroke:#e0efc6;stroke-width:2;fill:none;stroke-dasharray:1800;stroke-dashoffset:1800;animation:draw 3.2s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(252,250,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:15px;padding:6px 12px;border-radius:99px;color:var(--ink)}
+nav.toc a.on{background:var(--deep);color:#fff}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.alt{background:#f5f3ea}
+.part{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:6px}
+.lede{font-size:19px;color:var(--mute);max-width:64ch}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.summary div{background:var(--sage);border-radius:14px;padding:16px 18px}
+.summary b{display:block;font-family:Newsreader,serif;font-weight:500;font-size:21px;margin-bottom:4px}
+/* journey */
+.journey{list-style:none;padding:0;margin:30px 0 0;position:relative}
+.journey:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.journey .fill{position:absolute;left:19px;top:8px;width:2px;background:var(--accent);height:0;transition:height 1.6s ease}
+.journey li{position:relative;padding:0 0 26px 60px}
+.journey .n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--paper);border:2px solid var(--deep);display:grid;place-items:center;font-weight:700;font-size:15px}
+.journey h4{margin:6px 0 2px;font-size:19px}
+.journey .who{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.who.p{background:#e3ecf6;color:#24496b}.who.a{background:var(--leaf);color:#3d5a14}.who.d{background:#f6e3dc;color:#7a3322}.who.s{background:#ece8f6;color:#4a3d7a}
+.journey p{margin:2px 0;color:var(--mute)}
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card h4{margin:0 0 8px;font-size:18px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:4px 0}
+.card.yes{border-top:4px solid #6f9a3a}.card.no{border-top:4px solid var(--accent)}
+.time{font-size:14px;color:var(--mute)}
+.note{background:var(--warn);border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.ok{background:var(--sage);border-left:4px solid #6f9a3a;padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+/* questions */
+ol.qs{counter-reset:q;list-style:none;padding:0;margin:20px 0 0}
+ol.qs li{counter-increment:q;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;margin-bottom:12px;position:relative}
+ol.qs li:before{content:counter(q);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+ol.qs .opt{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+/* tables */
+.tbl{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:620px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1efe6;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.rec{background:#eef5e4}
+/* architecture */
+.arch{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}
+.arch svg{width:100%;height:auto;display:block}
+.swipe{display:none;font-size:14px;color:var(--mute);margin:10px 0 0}
+.arch text{font-family:"Hanken Grotesk",sans-serif}
+.flow path{stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+/* states */
+.states{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.states span{background:#fff;border:1px solid var(--deep);border-radius:99px;padding:6px 13px;font-size:15px}
+.states i{font-style:normal;color:var(--mute)}
+.states .side{border-color:var(--accent);color:var(--accent)}
+code{background:#eef0e8;padding:1px 6px;border-radius:6px;font-size:.92em}
+.src{font-size:14.5px;color:var(--mute)}
+.src li{margin:5px 0}
+footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
+.r{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.r.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}.ecg path{animation:none;stroke-dashoffset:0}.flow path{animation:none}.journey .fill{transition:none}}
+@media (max-width:760px){
+ body{font-size:16.5px}
+ section{padding:46px 0}
+ header.top{padding:46px 0 46px}
+ .summary,.grid2,.grid3{grid-template-columns:1fr}
+ .journey li{padding-left:54px}
+ ol.qs li{padding-left:56px}
+ .arch{overflow-x:auto;padding:12px}
+ .arch svg{min-width:760px}
+ .swipe{display:block!important}
+ .tbl{border:0;background:none;overflow:visible}
+ .tbl table{min-width:0}
+ .tbl tr:first-child{display:none}
+ .tbl tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 0}
+ .tbl td{display:block;border:0;padding:6px 16px}
+ .tbl td:first-child{font-weight:600}
+ .tbl td[data-label]:not(:first-child):before{content:attr(data-label);display:block;font-size:13px;color:var(--accent);font-weight:600}
+ .tbl td.rec{background:none}.tbl tr:has(td.rec){background:#eef5e4}
+}
+@media print{nav.toc{display:none}.r{opacity:1;transform:none}section{break-inside:avoid-page}header.top{background:#fff;color:var(--ink)}header.top p{color:var(--mute)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <span class="tag">Draft 0.1 · 13 Dec 2026 · for the four doctors to review</span>
+  <h1>How the Second Opinion service will work</h1>
+  <p>This is the whole system, end to end, before we build it: what a patient goes through, what each of you does, what the AI assistant handles, and how the technology fits together. Part 1 is written for doctors. Part 2 is the technical design. Please read Part 1 and answer the questions at the end of it. Nothing gets built until you've agreed the flow.</p>
+ </div>
+ <svg class="ecg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H380 L400 34 L412 10 L426 54 L440 22 L452 34 H700 L716 34 L728 14 L742 52 L754 34 H1200"/></svg>
+</header>
+
+<nav class="toc" aria-label="Sections">
+ <div class="wrap">
+  <a href="#overview">Overview</a>
+  <a href="#journey">Patient journey</a>
+  <a href="#doctor">Your part</a>
+  <a href="#assistant">AI assistant</a>
+  <a href="#rules">Rules</a>
+  <a href="#questions">Questions for you</a>
+  <a href="#arch">Architecture</a>
+  <a href="#build">Build options</a>
+  <a href="#data">Data &amp; states</a>
+  <a href="#security">Security</a>
+  <a href="#phases">Phases</a>
+  <a href="#added">What we added</a>
+  <a href="#research">Research</a>
+ </div>
+</nav>
+
+<!-- OVERVIEW -->
+<section id="overview">
+ <div class="wrap">
+  <div class="part">Overview</div>
+  <h2 class="r">One sentence: a patient anywhere books one of you online, sends their reports, talks to you on video, and leaves with a written opinion.</h2>
+  <p class="lede r">Everything around that conversation (booking, payment, reminders, collecting reports, rescheduling, notes) is automated, so your time goes only on the medicine.</p>
+  <div class="summary r">
+   <div><b>For patients</b>Pick a doctor and a time, pay, upload reports, join a video call, get a written opinion and a summary of the call.</div>
+   <div><b>For you</b>Set your free hours once. Open a ready case file before each call. Approve the written opinion after. See your bookings and earnings.</div>
+   <div><b>Behind it</b>A doctor app, a booking website, payments, WhatsApp messages, secure video, and an AI assistant that does intake and logistics, never diagnosis.</div>
+  </div>
+ </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="alt">
+ <div class="wrap">
+  <div class="part">Part 1 · For doctors</div>
+  <h2 class="r">The patient's journey, step by step</h2>
+  <p class="lede r">Who does each step: <span class="who p">patient</span> <span class="who a">AI assistant</span> <span class="who d">doctor</span> <span class="who s">system</span></p>
+  <ol class="journey" id="jl">
+   <span class="fill" aria-hidden="true"></span>
+   <li class="r"><span class="n">1</span><h4>Finds the service <span class="who p">patient</span></h4><p>Through a blog post, a social video, a WhatsApp forward from a relative, or a referral. Most patients arrive with a decision to make: "should I get the stent?", "is knee replacement the only option?"</p></li>
+   <li class="r"><span class="n">2</span><h4>Chooses a doctor and a time <span class="who p">patient</span></h4><p>Each of you has a profile page: specialty, qualifications, registration number, hospital affiliation, languages. The patient sees only the slots you've marked free, e.g. Tue–Fri 4–8 pm.</p></li>
+   <li class="r"><span class="n">3</span><h4>Pays and uploads reports <span class="who p">patient</span> <span class="who s">system</span></h4><p>Phone number verified by OTP. The slot is held for 10 minutes while they pay. They upload what they have: discharge summary, angiography CD report, MRI, blood tests, current prescriptions. Photos from a phone are fine.</p></li>
+   <li class="r"><span class="n">4</span><h4>Intake conversation <span class="who a">AI assistant</span></h4><p>On WhatsApp or the web, the assistant asks the questions you'd ask first: main concern, what's been advised and by whom, symptoms and since when, current medicines, allergies, what they want from you. It asks for missing reports. It does not give medical advice. If the patient describes an emergency (chest pain now, stroke signs, breathlessness), it stops and tells them to call 112 or go to the nearest emergency department.</p></li>
+   <li class="r"><span class="n">5</span><h4>Case file is ready <span class="who s">system</span> <span class="who d">doctor</span></h4><p>The evening before, you get a WhatsApp nudge and the case appears in your app: a one-page summary on top, the patient's own words, the question they want answered, and every report underneath. If something important is missing, you tap "Ask patient for…" and the assistant chases it.</p></li>
+   <li class="r"><span class="n">6</span><h4>Video consultation <span class="who d">doctor</span> <span class="who p">patient</span></h4><p>Both get the link by WhatsApp and SMS. One tap to join, in the browser, no app to install. With both sides' consent, the call is recorded and transcribed. A family member can join from another city.</p></li>
+   <li class="r"><span class="n">7</span><h4>Written opinion <span class="who d">doctor</span> <span class="who a">AI assistant</span></h4><p>The assistant drafts the opinion from the transcript in your template. You correct it and sign. Only then is it sent to the patient as a PDF, with your name, registration number and date. If you prescribe, it follows the telemedicine prescription format.</p></li>
+   <li class="r"><span class="n">8</span><h4>Follow-up <span class="who a">AI assistant</span> <span class="who p">patient</span></h4><p>Three days later the assistant asks if anything was unclear and offers a follow-up slot. Rescheduling, cancellations and refunds are handled by the assistant within the rules you set. Anything unusual goes to a human.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- DOCTOR -->
+<section id="doctor">
+ <div class="wrap">
+  <h2 class="r">What you do, and roughly how long it takes</h2>
+  <p class="lede r">These times are our estimate for a typical second opinion. Tell us if they're wrong for your specialty.</p>
+  <div class="grid3">
+   <div class="card r"><h4>Once, at the start</h4><span class="time">about 1 hour</span><ul><li>Profile: photo, qualifications, NMC/state registration number, languages</li><li>Your weekly free hours</li><li>Your opinion template and common advice blocks</li><li>Which cases you won't take online</li></ul></div>
+   <div class="card r"><h4>Before each call</h4><span class="time">about 10 minutes</span><ul><li>Read the one-page summary</li><li>Skim the reports</li><li>Ask for anything missing (one tap)</li></ul></div>
+   <div class="card r"><h4>During and after</h4><span class="time">20 min call + 10 min writing</span><ul><li>Video call from phone or laptop</li><li>Review the drafted opinion, edit, sign</li><li>Mark "needs in-person visit" when it does</li></ul></div>
+  </div>
+  <h3 class="r">Your app (phone and laptop)</h3>
+  <div class="grid2">
+   <div class="card r"><h4>Screens</h4><ul><li><b>Today</b>: your calls, each with a "case ready / waiting for reports" label</li><li><b>Case file</b>: summary, reports, patient's question, past consults</li><li><b>Availability</b>: weekly hours, block a day off, holidays</li><li><b>Opinions</b>: drafts waiting for your signature</li><li><b>Earnings</b>: consults done, payouts</li></ul></div>
+   <div class="card r"><h4>What you never have to do</h4><ul><li>Send meeting links or reminders</li><li>Chase payments or reports</li><li>Handle reschedule messages</li><li>Answer "is my booking confirmed?"</li><li>Keep a separate calendar in sync</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ASSISTANT -->
+<section id="assistant" class="alt">
+ <div class="wrap">
+  <h2 class="r">What the AI assistant does, and what it must never do</h2>
+  <p class="lede r">The assistant is a front-desk and a note-taker. Every clinical word that reaches a patient comes from you.</p>
+  <div class="grid2">
+   <div class="card yes r"><h4>Does</h4><ul><li>Collects history and reports in a structured way</li><li>Reads reports into a one-page summary for you (marked "AI summary, check originals")</li><li>Confirms, reminds, reschedules, cancels within your rules</li><li>Transcribes the call and drafts the opinion for you to edit</li><li>Answers questions about the service: price, timing, what to upload</li><li>Speaks English and Hindi (more later)</li></ul></div>
+   <div class="card no r"><h4>Never</h4><ul><li>Diagnoses, interprets a result for the patient, or suggests treatment</li><li>Sends anything clinical without your signature</li><li>Continues when the patient describes an emergency. It sends emergency advice (112 / nearest hospital) and alerts the coordinator.</li><li>Puts medical details into WhatsApp messages. It sends a secure link instead.</li><li>Pretends to be a doctor or a person. It says it's an assistant.</li></ul></div>
+  </div>
+  <div class="note r"><b>One human is still needed.</b> The first discussion said no human would be needed. We recommend one part-time coordinator (or one of the partners) with a small queue for what the assistant can't settle: payment failures, upset patients, emergencies flagged during intake, doctor running late. Expect a few items a week, not a full-time job.</div>
+ </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+ <div class="wrap">
+  <h2 class="r">The rules we're designing around</h2>
+  <p class="lede r">Plain-language summary. We'll get a lawyer to confirm the points marked "to confirm" before launch.</p>
+  <div class="tbl r"><table>
+   <tr><th>Rule</th><th>What it means for the system</th></tr>
+   <tr><td><b>Telemedicine Practice Guidelines, 2020</b> (MoHFW / Board of Governors, MCI)</td><td>Your registration number shown on profile, opinion and prescription. Patient identity checked (name, age, phone; ID for prescriptions). Consent recorded. A video consult is needed before first prescribing List A medicines; some medicines can't be prescribed online at all, so the opinion template keeps those out. Records of each consult kept.</td></tr>
+   <tr><td><b>NMC professional conduct</b></td><td>No self-promotion by doctors, no patient testimonials, no claims of being "the best". Content from Antidote is educational and goes through your review. No fee-sharing for referrals to your hospital.</td></tr>
+   <tr><td><b>DPDP Act 2023 and DPDP Rules 2025</b></td><td>Clear consent screen saying why each piece of data is collected. Patient can see, correct and delete their data. Breach plan in place. Most obligations apply from May 2027; we build to them now. Data stored in India (Mumbai region).</td></tr>
+   <tr><td><b>Your hospital contracts</b> (to confirm)</td><td>All four of you are on hospital panels. Please check your contract allows private online consults, and whether the hospital name can appear on your profile.</td></tr>
+   <tr><td><b>Patients abroad</b> (to confirm)</td><td>In the UK, regulators treat remote advice from a doctor not registered with the GMC to a patient in the UK as possible illegal practice, and prescribing is the biggest risk. The safe start: <b>families abroad booking for a parent who lives in India</b>. The patient is in India; the son or daughter joins the call from London or Dubai and pays. We take legal advice before accepting patients who are themselves abroad.</td></tr>
+   <tr><td><b>Recording the call</b></td><td>Both sides agree on screen before recording starts. Patient can say no and still have the consult. Recordings are encrypted and kept for a set period you agree.</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<!-- QUESTIONS -->
+<section id="questions" class="alt">
+ <div class="wrap">
+  <h2 class="r">Questions for you</h2>
+  <p class="lede r">Your answers decide the build. Short answers are fine, by WhatsApp or on a call.</p>
+  <ol class="qs">
+   <li class="r">Which cases should <b>not</b> be booked online in your specialty?<span class="opt">e.g. acute symptoms, children under a certain age, cases needing an examination first. The assistant will screen these out.</span></li>
+   <li class="r">Is it a <b>live video consult</b>, a <b>written review of reports</b> without a call, or both?<span class="opt">The earlier prototype had a written opinion plus a 20-minute call. Some patients only want reports reviewed, at a lower price.</span></li>
+   <li class="r">How long should a slot be, and how much gap between calls?<span class="opt">e.g. 20 min call + 10 min buffer.</span></li>
+   <li class="r">How far ahead must a patient book, and send reports?<span class="opt">e.g. book at least 12 hours ahead; reports at least 6 hours before, or the call moves.</span></li>
+   <li class="r">Will you <b>prescribe</b>, or only give an opinion and advise the patient to see their treating doctor?<span class="opt">Opinion-only is simpler legally, especially for families abroad.</span></li>
+   <li class="r">What should the intake ask for your specialty?<span class="opt">Give us your first five questions and the reports you always want (e.g. angiography report and CD, ECHO, recent X-ray with views).</span></li>
+   <li class="r">Recording and transcript: are you comfortable with the call being recorded? Should the patient get the full transcript, or only your signed summary?<span class="opt">We recommend the signed summary only; the transcript stays in the record.</span></li>
+   <li class="r">Rescheduling and refunds: how many free reschedules? Refund if the patient cancels less than 24 hours before? What if you have to cancel?</li>
+   <li class="r">Price per specialty, and the split between doctor and platform.<span class="opt">The discussion said ₹1,500–2,000 in India and about £10–20 abroad. The earlier prototype priced a full review at ₹3,249. Do follow-ups cost less?</span></li>
+   <li class="r">Languages you consult in.</li>
+   <li class="r">If a patient needs a procedure, do you want them offered an in-person appointment at your hospital?<span class="opt">Allowed as information; no referral fees.</span></li>
+   <li class="r">Who is the human contact for the queue the assistant can't handle?</li>
+  </ol>
+ </div>
+</section>
+
+<!-- ARCH -->
+<section id="arch">
+ <div class="wrap">
+  <div class="part">Part 2 · Technical design</div>
+  <h2 class="r">Architecture</h2>
+  <p class="lede r">A small, India-hosted web app with three front ends, one database, and a handful of outside services. Sized for four doctors and a few hundred consults a month, and able to grow to a state-wide panel without a rewrite.</p>
+  <div class="arch r">
+   <svg viewBox="0 0 960 560" role="img" aria-label="System architecture diagram">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f6b64"/></marker></defs>
+    <g font-size="15" fill="#103832">
+     <!-- front ends -->
+     <rect x="20" y="20" width="200" height="74" rx="12" fill="#e3ecf6"/><text x="120" y="50" text-anchor="middle" font-weight="700">Patient website</text><text x="120" y="72" text-anchor="middle" font-size="13">profiles · booking · uploads</text>
+     <rect x="20" y="112" width="200" height="74" rx="12" fill="#e3ecf6"/><text x="120" y="142" text-anchor="middle" font-weight="700">WhatsApp</text><text x="120" y="164" text-anchor="middle" font-size="13">via a Meta-approved BSP</text>
+     <rect x="20" y="204" width="200" height="74" rx="12" fill="#f6e3dc"/><text x="120" y="234" text-anchor="middle" font-weight="700">Doctor app (PWA)</text><text x="120" y="256" text-anchor="middle" font-size="13">phone + laptop</text>
+     <rect x="20" y="296" width="200" height="74" rx="12" fill="#ece8f6"/><text x="120" y="326" text-anchor="middle" font-weight="700">Coordinator console</text><text x="120" y="348" text-anchor="middle" font-size="13">exceptions queue</text>
+     <!-- core -->
+     <rect x="320" y="60" width="300" height="300" rx="16" fill="#083c34"/>
+     <text x="470" y="96" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">Core app (API)</text>
+     <g fill="#e0efc6" font-size="14"><text x="345" y="130">• Booking &amp; slots engine</text><text x="345" y="156">• Patients, cases, consults</text><text x="345" y="182">• Consent &amp; audit log</text><text x="345" y="208">• Workflow jobs (reminders,</text><text x="358" y="228">holds, follow-ups)</text><text x="345" y="254">• Opinion + Rx PDF, e-sign</text><text x="345" y="280">• Payouts &amp; invoices</text><text x="345" y="306">• Roles: patient / doctor /</text><text x="358" y="326">coordinator / admin</text></g>
+     <!-- data -->
+     <rect x="320" y="400" width="140" height="80" rx="12" fill="#e6eddf"/><text x="390" y="432" text-anchor="middle" font-weight="700">Postgres</text><text x="390" y="454" text-anchor="middle" font-size="13">records</text>
+     <rect x="480" y="400" width="140" height="80" rx="12" fill="#e6eddf"/><text x="550" y="432" text-anchor="middle" font-weight="700">Encrypted files</text><text x="550" y="454" text-anchor="middle" font-size="13">reports · recordings</text>
+     <text x="470" y="510" text-anchor="middle" font-size="13" fill="#4f6b64">AWS Mumbai (ap-south-1) · encrypted at rest · daily backups</text>
+     <!-- services -->
+     <rect x="720" y="20" width="220" height="64" rx="12" fill="#fff" stroke="#d4ddd0"/><text x="830" y="48" text-anchor="middle" font-weight="700">Payments</text><text x="830" y="68" text-anchor="middle" font-size="13">Razorpay · INR + intl cards</text>
+     <rect x="720" y="100" width="220" height="64" rx="12" fill="#fff" stroke="#d4ddd0"/><text x="830" y="128" text-anchor="middle" font-weight="700">Video</text><text x="830" y="148" text-anchor="middle" font-size="13">LiveKit / Jitsi, India-hosted</text>
+     <rect x="720" y="180" width="220" height="64" rx="12" fill="#fff" stroke="#d4ddd0"/><text x="830" y="208" text-anchor="middle" font-weight="700">AI assistant</text><text x="830" y="228" text-anchor="middle" font-size="13">intake · summary · drafting</text>
+     <rect x="720" y="260" width="220" height="64" rx="12" fill="#fff" stroke="#d4ddd0"/><text x="830" y="288" text-anchor="middle" font-weight="700">Speech-to-text</text><text x="830" y="308" text-anchor="middle" font-size="13">Hindi + English, mixed</text>
+     <rect x="720" y="340" width="220" height="64" rx="12" fill="#fff" stroke="#d4ddd0"/><text x="830" y="368" text-anchor="middle" font-weight="700">SMS / email</text><text x="830" y="388" text-anchor="middle" font-size="13">OTP + fallback reminders</text>
+     <rect x="720" y="420" width="220" height="64" rx="12" fill="#e0efc6"/><text x="830" y="448" text-anchor="middle" font-weight="700">Antidote</text><text x="830" y="468" text-anchor="middle" font-size="13">content → profiles &amp; blog</text>
+    </g>
+    <g class="flow" stroke="#4f6b64" stroke-width="2" fill="none" marker-end="url(#ah)">
+     <path d="M220 57 H318"/><path d="M220 149 H318"/><path d="M220 241 H318"/><path d="M220 333 H318"/>
+     <path d="M390 360 V398"/><path d="M550 360 V398"/>
+     <path d="M620 90 H718"/><path d="M620 140 C670 140 680 132 718 132"/><path d="M620 200 C670 200 680 212 718 212"/><path d="M620 260 C670 260 680 292 718 292"/><path d="M620 320 C670 320 680 372 718 372"/><path d="M718 452 C660 452 640 340 622 340"/>
+    </g>
+   </svg>
+  </div>
+  <p class="swipe">Swipe the diagram sideways to see all of it.</p>
+  <h3 class="r">How a booking moves through the system</h3>
+  <div class="tbl r"><table>
+   <tr><th>Moment</th><th>What happens technically</th></tr>
+   <tr><td>Patient picks a slot</td><td>Slot engine computes free slots from the doctor's weekly rules minus bookings and blocks. Creates a <code>hold</code> for 10 min, so two patients can't book the same slot.</td></tr>
+   <tr><td>Payment</td><td>Razorpay order created with the price for the patient's country. The webhook (not the browser) confirms payment and turns the hold into a booking. Failed or abandoned payment releases the slot.</td></tr>
+   <tr><td>Confirmation</td><td>Video room created; unique join links for doctor and patient. WhatsApp utility template + SMS sent. Calendar invite (.ics) attached for those who want it.</td></tr>
+   <tr><td>Intake</td><td>AI assistant runs a specialty script over WhatsApp/web; answers stored as structured fields. Uploads go straight to encrypted storage via signed URLs. A red-flag check runs on every patient message.</td></tr>
+   <tr><td>T−12 h / T−1 h</td><td>Scheduled jobs: case summary generated, doctor nudged, patient reminded. Missing reports? Patient chased; doctor told.</td></tr>
+   <tr><td>Call</td><td>Consent captured from both parties in the room before recording starts. Recording stored in Mumbai, then transcribed.</td></tr>
+   <tr><td>After</td><td>Draft opinion generated from transcript + case. Doctor edits and signs in the app. PDF stamped with registration number, sent via secure link. Booking closed, payout ledger updated.</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<!-- BUILD -->
+<section id="build" class="alt">
+ <div class="wrap">
+  <h2 class="r">Build options: what exists already</h2>
+  <p class="lede r">We looked at open-source projects and Indian products before deciding what to write ourselves.</p>
+  <div class="tbl r"><table>
+   <tr><th>Option</th><th>What it gives</th><th>What's missing for us</th></tr>
+   <tr><td><b>Cal.com</b> (open source, self-hostable scheduler)</td><td>Mature per-person availability, booking pages, reschedule/cancel links, workflows. Markets itself to telehealth startups.</td><td>A scheduler, not a clinical system: no case file, reports, consent, opinions. Video, Indian payments and WhatsApp would be add-ons.</td></tr>
+   <tr><td><b>Ottehr</b> (open-source EHR on Oystehr)</td><td>Patient intake app with booking, check-in and telemedicine calls; staff EHR with queues.</td><td>US-built (US clinics, insurance, US hosting by default); runs on a paid backend service. Heavy for four doctors.</td></tr>
+   <tr><td><b>Medplum</b> (open-source FHIR platform)</td><td>Healthcare data platform with scheduling operations (beta through 2026), auth, audit.</td><td>A platform for engineering teams; we'd still build every screen. Good later if we need FHIR/ABDM records.</td></tr>
+   <tr><td><b>CARE by Open Healthcare Network</b> (Indian, MIT licence)</td><td>FHIR EMR, ABDM integration, AI voice scribe. A recognised digital public good.</td><td>Built for hospitals and public health, not consumer booking and payments.</td></tr>
+   <tr><td><b>OpenEMR + Jitsi module</b></td><td>Classic open-source EMR; a community module adds Jitsi video visits.</td><td>Dated interface; module is early-stage; no consumer booking.</td></tr>
+   <tr><td><b>Ready-made Indian SaaS</b> (Eka Care for doctors, Practo)</td><td>Fast: profiles, e-prescriptions, EkaScribe AI notes (now picked by NHA for public facilities).</td><td>Their brand and marketplace, not yours; little control over the AI assistant, pricing abroad or the patient journey.</td></tr>
+   <tr><td class="rec"><b>Recommended: thin custom app</b></td><td class="rec">Our own booking, case file and doctor app; borrow proven parts: open-source video (LiveKit or Jitsi) hosted in India, Razorpay, a WhatsApp BSP, a mature speech-to-text model, Claude for intake and drafting.</td><td class="rec">More build work up front than SaaS. In return we own the patient journey, the data stays in India, and the same app can carry a 40-doctor Uttarakhand panel.</td></tr>
+  </table></div>
+  <div class="ok r">We'll keep the data in a FHIR-friendly shape (Patient, Practitioner, Schedule, Slot, Appointment, DocumentReference, Consent) so ABDM linking or a move to Medplum later is a migration, not a rewrite.</div>
+ </div>
+</section>
+
+<!-- DATA -->
+<section id="data">
+ <div class="wrap">
+  <h2 class="r">Data model and booking states</h2>
+  <div class="grid2">
+   <div class="card r"><h4>Main records</h4><ul><li><b>Doctor</b>: profile, registration no., specialties, languages, prices, payout details</li><li><b>Availability</b>: weekly rules, blocks, slot length, buffer</li><li><b>Patient</b>: verified phone, name, age, sex, city/country; family member link</li><li><b>Case</b>: the question, intake answers, reports, AI summary</li><li><b>Consult</b>: booking, slot, payment, room, recording, transcript</li><li><b>Opinion</b>: draft, signed version, PDF, prescription</li><li><b>Consent</b>: what was agreed, when, version of text</li><li><b>Audit log</b>: who opened which record, when</li></ul></div>
+   <div class="card r"><h4>Booking states</h4>
+    <div class="states"><span>Held</span><i>→</i><span>Paid</span><i>→</i><span>Intake done</span><i>→</i><span>Case ready</span><i>→</i><span>In call</span><i>→</i><span>Opinion drafted</span><i>→</i><span>Signed &amp; sent</span><i>→</i><span>Closed</span></div>
+    <p style="margin-top:14px">Side paths:</p>
+    <div class="states"><span class="side">Hold expired</span><span class="side">Rescheduled</span><span class="side">Patient no-show</span><span class="side">Doctor cancelled</span><span class="side">Refunded</span><span class="side">Escalated to human</span><span class="side">Emergency advised</span></div>
+    <p class="time" style="margin-top:12px">Every move between states is a logged event, which feeds the weekly report: bookings, completion rate, time to opinion, refunds.</p>
+   </div>
+  </div>
+  <h3 class="r">Automated messages</h3>
+  <div class="tbl r"><table>
+   <tr><th>Trigger</th><th>To</th><th>Channel</th><th>Content</th></tr>
+   <tr><td>Payment confirmed</td><td>Patient, doctor</td><td>WhatsApp + SMS</td><td>Date, time, doctor, join link, "upload reports" link</td></tr>
+   <tr><td>No reports after 2 h</td><td>Patient</td><td>WhatsApp</td><td>Reminder with upload link</td></tr>
+   <tr><td>T−12 h</td><td>Doctor</td><td>WhatsApp</td><td>"Case ready" or "waiting for reports"</td></tr>
+   <tr><td>T−1 h, T−10 min</td><td>Both</td><td>WhatsApp</td><td>Join link</td></tr>
+   <tr><td>Doctor not joined at T+5 min</td><td>Coordinator</td><td>Console + WhatsApp</td><td>Escalation</td></tr>
+   <tr><td>Opinion signed</td><td>Patient</td><td>WhatsApp + email</td><td>Secure link to PDF (no clinical text in message)</td></tr>
+   <tr><td>T+3 days</td><td>Patient</td><td>WhatsApp</td><td>Questions? Book follow-up. Feedback (kept private, not published)</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security" class="alt">
+ <div class="wrap">
+  <h2 class="r">Security and privacy checklist</h2>
+  <div class="grid2">
+   <div class="card r"><h4>Storage and access</h4><ul><li>All data in AWS Mumbai; files encrypted; links expire in minutes</li><li>Doctors see only their own patients; coordinator sees logistics, not reports, unless needed</li><li>Every record view logged</li><li>2-step login for doctors and staff</li><li>Daily backups, tested restore</li></ul></div>
+   <div class="card r"><h4>Patients' rights (DPDP)</h4><ul><li>Consent screen in English and Hindi, purpose by purpose</li><li>Download or delete my data from the patient page</li><li>Retention period agreed with doctors; medical records kept as required</li><li>Breach response plan and named contact</li><li>AI providers used under no-training, no-retention terms</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- PHASES -->
+<section id="phases">
+ <div class="wrap">
+  <h2 class="r">Build in three phases</h2>
+  <p class="lede r">Each phase is usable on its own. Timings are estimates once the flow is agreed; the cost estimate follows separately.</p>
+  <div class="grid3">
+   <div class="card r"><h4>Phase 1 · Book and consult</h4><span class="time">about 4–5 weeks</span><ul><li>Website with four doctor profiles</li><li>Availability, booking, Razorpay (India)</li><li>Report upload, video links</li><li>WhatsApp + SMS confirmations and reminders</li><li>Doctor app: today, case file, opinion template, sign PDF</li></ul></div>
+   <div class="card r"><h4>Phase 2 · The assistant</h4><span class="time">about 3–4 weeks</span><ul><li>AI intake by specialty, with red-flag screen</li><li>Report summary for the doctor</li><li>Recording + transcript + drafted opinion</li><li>Self-service reschedule and refunds</li><li>Coordinator console</li></ul></div>
+   <div class="card r"><h4>Phase 3 · Grow</h4><span class="time">after launch</span><ul><li>Pricing by country; families abroad</li><li>Antidote content live (doctor-reviewed)</li><li>Onboarding for more Uttarakhand doctors</li><li>Payout statements, weekly report</li><li>Optional: ABHA / ABDM records link</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ADDED -->
+<section id="added" class="alt">
+ <div class="wrap">
+  <h2 class="r">What we've added to the first discussion</h2>
+  <p class="lede r">Things that weren't in the first conversation but that the research says we need.</p>
+  <div class="tbl r"><table>
+   <tr><th>Addition</th><th>Why</th></tr>
+   <tr><td>Emergency screen in the assistant</td><td>Heart and bone patients will sometimes describe an emergency while booking. The system must stop and send them to 112, not take payment.</td></tr>
+   <tr><td>One human for exceptions</td><td>Payment failures, distressed patients and late doctors need a person. Small queue, not a full-time role.</td></tr>
+   <tr><td>Doctor signs before anything clinical is sent</td><td>The guidelines make the doctor responsible; the AI only drafts.</td></tr>
+   <tr><td>Signed summary instead of raw transcript to the patient</td><td>Transcripts of mixed Hindi-English calls contain errors; a signed summary is clearer and safer. Your call (question 7).</td></tr>
+   <tr><td>Families abroad booking for a parent in India</td><td>Captures the diaspora demand without the legal risk of treating patients located in the UK. Patients abroad only after legal advice.</td></tr>
+   <tr><td>Price by billing country, not only IP address</td><td>IP pricing is easy to game with a VPN. Use the card's country and the patient's stated location; show the price before payment.</td></tr>
+   <tr><td>Hospital contract check</td><td>All four doctors are on hospital panels; private online practice may need permission.</td></tr>
+   <tr><td>Report-only review option</td><td>A cheaper written review with no call fits patients who just want a check, and uses less doctor time.</td></tr>
+   <tr><td>Doctor payouts and invoices</td><td>Doctors need statements; the platform needs GST advice on its fee. To confirm with a CA.</td></tr>
+   <tr><td>Weekly report to the doctors</td><td>Bookings, completions, time to opinion, refunds, top questions asked. Top questions feed Antidote's content.</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+ <div class="wrap">
+  <h2 class="r">How others do it</h2>
+  <div class="grid2">
+   <div class="card r"><h4>Hospital second-opinion programmes</h4><p>Medanta: register, upload reports, a specialist reviews and sends a plan in about two days. Medigence (international): orthopaedic review at about USD 200 with a written opinion and a 20-minute video call. Cancer clinics in India offer written opinions from ₹950 or free as lead generation for treatment.</p></div>
+   <div class="card r"><h4>What the market tells us</h4><p>The common pattern is: upload reports → specialist reviews → written opinion, with video as an add-on. Most Indian programmes are run by hospitals to bring in surgical patients. An independent panel of senior doctors, fast and personal, with family members able to join from abroad, is a different offer.</p></div>
+  </div>
+  <h3 class="r">Sources</h3>
+  <ul class="src r">
+   <li>Telemedicine Practice Guidelines 2020, MoHFW: <a href="https://covid19dashboard.mohfw.gov.in/pdf/Telemedicine.pdf">PDF</a>; AIIMS <a href="https://aiims.edu/images/pdf/notice/FAQ_Telemedicine.pdf">FAQ</a>; <a href="https://www.ibanet.org/article/15234243-B534-45F6-B303-4919CFE9A2DC">IBA summary</a></li>
+   <li>DPDP Rules 2025: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655">PIB backgrounder</a>; <a href="https://kpmg.com/in/en/insights/2025/12/the-privacy-prescription-impact-of-dpdp-act-and-rules-in-healthcare-and-life-sciences-sector.html">KPMG on healthcare</a>; <a href="https://www.taxmann.com/post/blog/analysis-indias-dpdp-act-and-rules/">Taxmann timeline</a></li>
+   <li>UK remote practice: <a href="https://www.cqc.org.uk/about-us/our-partnerships/gmc-annex-4-potential-illegal-practice-scenarios-inform-decision-making-gmc">CQC/GMC illegal-practice scenarios</a>; <a href="https://www.gmc-uk.org/registration-and-licensing/our-registers/a-guide-to-our-registers/illegal-medical-practice">GMC on unregistered practice</a>; <a href="https://cms.law/en/gbr/legal-updates/navigating-the-regulatory-labyrinth-of-online-prescribing">CMS on online prescribing</a></li>
+   <li>Open source: <a href="https://cal.com/workflows/workflows-for-telemedicine-startups">Cal.com for telemedicine</a>; <a href="https://github.com/masslight/ottehr">Ottehr</a>; <a href="https://www.medplum.com/products/scheduling">Medplum scheduling</a>; <a href="https://github.com/ohcnetwork">Open Healthcare Network (CARE)</a>; <a href="https://packagist.org/packages/alexandrududuman/oe-module-openvisit">OpenEMR OpenVisit (Jitsi)</a></li>
+   <li>Video: <a href="https://webrtc.ventures/successes/self-hosted-telehealth-video-calling-jitsi/">self-hosted Jitsi for telehealth</a>; <a href="https://community.livekit.io/t/question-about-livekit-observability-recording-and-data-residency-in-india/1385">LiveKit and India data residency</a></li>
+   <li>AI scribe: <a href="https://www.digitalhealthnews.com/ekacare-partners-with-nha-to-deploy-ambient-ai-voice-scribe-for-public-healthcare-doctors">EkaCare selected by NHA for AI voice scribe</a></li>
+   <li>WhatsApp in healthcare: <a href="https://www.ycloud.com/blog/whatsapp-api-healthcare-appointment-operations">appointment operations guide</a>; <a href="https://whautomate.com/whatsapp-marketing-for-clinics/">what clinics can and can't send</a></li>
+   <li>Payments: <a href="https://razorpay.com/accept-international-payments">Razorpay international payments</a></li>
+   <li>Second-opinion programmes: <a href="https://www.medanta.org/second-opinion">Medanta</a>; <a href="https://medigence.com/products/second-opinion/speciality/orthopaedic">Medigence orthopaedic</a>; <a href="https://www.cioncancerclinics.com/targeted-therapy/online-second-opinion-cancer-india/">CION Cancer Clinics</a></li>
+  </ul>
+  <p class="src">This is a planning document, not legal advice. Items marked "to confirm" need a lawyer or CA before launch.</p>
+ </div>
+</section>
+
+<footer><div class="wrap">Prepared by Meegrow Labs for review by the doctors. Draft 0.1, 13 December 2026. Send comments on any section by WhatsApp; we'll update this page.</div></footer>
+
+<script>
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=document.querySelectorAll('.r');
+ if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)});}
+ document.querySelectorAll('.tbl table').forEach(function(t){var h=[].map.call(t.rows[0].cells,function(c){return c.textContent});[].slice.call(t.rows,1).forEach(function(r){[].forEach.call(r.cells,function(c,i){c.setAttribute('data-label',h[i])})})});
+ // journey line fills as you scroll
+ var jl=document.getElementById('jl'),fill=jl.querySelector('.fill');
+ function upd(){var r=jl.getBoundingClientRect(),h=innerHeight*.7-r.top;fill.style.height=Math.max(0,Math.min(r.height-16,h))+'px';}
+ if(!reduce){addEventListener('scroll',upd,{passive:true});upd();}else{fill.style.height='calc(100% - 16px)';}
+ // active nav
+ var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+ var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+ addEventListener('scroll',function(){var y=scrollY+140,cur=0;secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});var on=links[cur];if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth){on.parentNode.scrollLeft=on.offsetLeft-40;}},{passive:true});
+})();
+</script>
+</body>
+</html>
