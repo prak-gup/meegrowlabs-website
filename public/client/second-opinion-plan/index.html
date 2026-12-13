@@ -64,6 +64,28 @@ ol.qs{counter-reset:q;list-style:none;padding:0;margin:20px 0 0}
 ol.qs li{counter-increment:q;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 62px;margin-bottom:12px;position:relative}
 ol.qs li:before{content:counter(q);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
 ol.qs .opt{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+
+/* form */
+.who-box{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:22px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--mute)}
+.fld b{color:var(--accent)}
+.qform input:not([type=radio]):not([type=checkbox]),.qform select,.qform textarea{font:inherit;font-size:16px;color:var(--ink);background:#fbfaf6;border:1px solid #c9d3c5;border-radius:10px;padding:10px 12px;width:100%}
+.qform textarea{resize:vertical;margin-top:10px;display:block}
+.qform input:focus,.qform select:focus,.qform textarea:focus{outline:2px solid var(--deep);outline-offset:1px;border-color:var(--deep)}
+.qform .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qform .ch label{display:inline-flex;align-items:center;gap:8px;border:1px solid #c9d3c5;border-radius:99px;padding:8px 14px;font-size:15.5px;cursor:pointer;background:#fbfaf6;min-height:44px}
+.qform .ch label:has(input:checked){background:var(--deep);color:#fff;border-color:var(--deep)}
+.qform .ch input{accent-color:var(--deep);margin:0}
+.qform .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.qform .sub{display:block;margin-top:12px;font-size:15.5px}
+.qform ol.qs li > input{margin-top:10px}
+.send{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:6px}
+.btn{font:inherit;font-weight:600;font-size:16px;border-radius:99px;padding:12px 20px;border:1.5px solid var(--deep);background:#fff;color:var(--deep);cursor:pointer;margin:0 8px 8px 0;min-height:48px}
+.btn.primary{background:var(--deep);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.status{font-weight:600;margin:6px 0 0}
+.status.ok{color:#3d6b17}.status.err{color:var(--accent)}
+.small{font-size:14.5px;color:var(--mute)}
 /* tables */
 .tbl{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
 table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:620px}
@@ -97,6 +119,8 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
  .summary,.grid2,.grid3{grid-template-columns:1fr}
  .journey li{padding-left:54px}
  ol.qs li{padding-left:56px}
+ .who-box,.qform .row2{grid-template-columns:1fr}
+ .btn{width:100%;margin-right:0}
  .arch{overflow-x:auto;padding:12px}
  .arch svg{min-width:760px}
  .swipe{display:block!important}
@@ -130,7 +154,7 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
   <a href="#doctor">Your part</a>
   <a href="#assistant">AI assistant</a>
   <a href="#rules">Rules</a>
-  <a href="#questions">Questions for you</a>
+  <a href="#questions">Your answers</a>
   <a href="#arch">Architecture</a>
   <a href="#data">Data &amp; states</a>
   <a href="#security">Security</a>
@@ -226,21 +250,62 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
 <section id="questions" class="alt">
  <div class="wrap">
   <h2 class="r">Questions for you</h2>
-  <p class="lede r">Your answers decide the build. Short answers are fine, by WhatsApp or on a call.</p>
-  <ol class="qs">
-   <li class="r">Which cases should <b>not</b> be booked online in your specialty?<span class="opt">e.g. acute symptoms, children under a certain age, cases needing an examination first. The assistant will screen these out.</span></li>
-   <li class="r">Is it a <b>live video consult</b>, a <b>written review of reports</b> without a call, or both?<span class="opt">The earlier prototype had a written opinion plus a 20-minute call. Some patients only want reports reviewed, at a lower price.</span></li>
-   <li class="r">How long should a slot be, and how much gap between calls?<span class="opt">e.g. 20 min call + 10 min buffer.</span></li>
-   <li class="r">How far ahead must a patient book, and send reports?<span class="opt">e.g. book at least 12 hours ahead; reports at least 6 hours before, or the call moves.</span></li>
-   <li class="r">Will you <b>prescribe</b>, or only give an opinion and advise the patient to see their treating doctor?<span class="opt">Opinion-only is simpler legally, especially for families abroad.</span></li>
-   <li class="r">What should the intake ask for your specialty?<span class="opt">Give us your first five questions and the reports you always want (e.g. angiography report and CD, ECHO, recent X-ray with views).</span></li>
-   <li class="r">Recording and transcript: are you comfortable with the call being recorded? Should the patient get the full transcript, or only your signed summary?<span class="opt">We recommend the signed summary only; the transcript stays in the record.</span></li>
-   <li class="r">Rescheduling and refunds: how many free reschedules? Refund if the patient cancels less than 24 hours before? What if you have to cancel?</li>
-   <li class="r">Price per specialty, and the split between doctor and platform.<span class="opt">The discussion said ₹1,500–2,000 in India and about £10–20 abroad. The earlier prototype priced a full review at ₹3,249. Do follow-ups cost less?</span></li>
-   <li class="r">Languages you consult in.</li>
-   <li class="r">If a patient needs a procedure, do you want them offered an in-person appointment at your hospital?<span class="opt">Allowed as information; no referral fees.</span></li>
-   <li class="r">Who is the human contact for the queue the assistant can't handle?</li>
-  </ol>
+  <p class="lede r">Your answers decide the build. Fill this in here: each doctor sends their own. Short answers are fine, and anything you're unsure about can stay blank. Your answers are saved on this phone or laptop as you type, so you can come back later.</p>
+  <form id="qf" class="qform" novalidate>
+   <div class="who-box r">
+    <label class="fld"><span>Your name <b>*</b></span><input name="name" required autocomplete="name" placeholder="Dr …"></label>
+    <label class="fld"><span>Specialty</span><input name="specialty" placeholder="e.g. Cardiology"></label>
+    <label class="fld"><span>Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …"></label>
+    <p hidden><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+   </div>
+   <ol class="qs">
+    <li class="r"><b>Which cases should not be booked online in your specialty?</b><span class="opt">e.g. acute symptoms, children under a certain age, cases needing an examination first. The assistant will screen these out.</span>
+     <textarea name="q1" rows="3"></textarea></li>
+    <li class="r"><b>Live video consult, written review of reports without a call, or both?</b><span class="opt">Some patients only want reports reviewed, at a lower price.</span>
+     <div class="ch"><label><input type="radio" name="q2" value="Live video consult">Live video consult</label><label><input type="radio" name="q2" value="Written review only">Written review only</label><label><input type="radio" name="q2" value="Both">Both</label></div>
+     <textarea name="q2_note" rows="2" placeholder="Anything to add"></textarea></li>
+    <li class="r"><b>How long should a slot be, and how much gap between calls?</b>
+     <div class="row2"><label class="fld"><span>Call length</span><select name="q3_len"><option value="">Choose</option><option>15 min</option><option>20 min</option><option>30 min</option><option>45 min</option><option>60 min</option></select></label>
+     <label class="fld"><span>Gap after each call</span><select name="q3_gap"><option value="">Choose</option><option>None</option><option>5 min</option><option>10 min</option><option>15 min</option></select></label></div></li>
+    <li class="r"><b>How far ahead must a patient book, and send reports?</b>
+     <div class="row2"><label class="fld"><span>Book at least … before</span><select name="q4_book"><option value="">Choose</option><option>2 hours</option><option>6 hours</option><option>12 hours</option><option>24 hours</option><option>48 hours</option></select></label>
+     <label class="fld"><span>Reports at least … before</span><select name="q4_reports"><option value="">Choose</option><option>2 hours</option><option>6 hours</option><option>12 hours</option><option>24 hours</option></select></label></div></li>
+    <li class="r"><b>Will you prescribe, or only give an opinion and advise the patient to see their treating doctor?</b><span class="opt">Opinion only is simpler legally, especially for families abroad.</span>
+     <div class="ch"><label><input type="radio" name="q5" value="Will prescribe when needed">Will prescribe when needed</label><label><input type="radio" name="q5" value="Opinion only">Opinion only</label><label><input type="radio" name="q5" value="Depends on the case">Depends on the case</label></div>
+     <textarea name="q5_note" rows="2" placeholder="Anything to add"></textarea></li>
+    <li class="r"><b>What should the intake ask for your specialty?</b><span class="opt">Your first five questions, and the reports you always want (e.g. angiography report and CD, ECHO, recent X-ray with views).</span>
+     <textarea name="q6" rows="5"></textarea></li>
+    <li class="r"><b>Recording and transcript</b>
+     <span class="sub">Are you comfortable with the call being recorded (with the patient's consent)?</span>
+     <div class="ch"><label><input type="radio" name="q7_rec" value="Yes">Yes</label><label><input type="radio" name="q7_rec" value="No">No</label><label><input type="radio" name="q7_rec" value="Not sure">Not sure</label></div>
+     <span class="sub">What should the patient receive?</span>
+     <div class="ch"><label><input type="radio" name="q7_send" value="Signed summary only">Signed summary only</label><label><input type="radio" name="q7_send" value="Full transcript">Full transcript</label><label><input type="radio" name="q7_send" value="Both">Both</label></div></li>
+    <li class="r"><b>Rescheduling and refunds</b>
+     <div class="row2"><label class="fld"><span>Free reschedules per booking</span><select name="q8_resched"><option value="">Choose</option><option>0</option><option>1</option><option>2</option></select></label>
+     <label class="fld"><span>Patient cancels under 24 h: refund</span><select name="q8_refund"><option value="">Choose</option><option>Full</option><option>Half</option><option>None</option></select></label></div>
+     <textarea name="q8_note" rows="2" placeholder="If you have to cancel, what should happen?"></textarea></li>
+    <li class="r"><b>Price</b><span class="opt">The discussion said ₹1,500–2,000 in India and about £10–20 abroad.</span>
+     <div class="row2"><label class="fld"><span>Consult price in India (₹)</span><input name="q9_india" inputmode="numeric" placeholder="e.g. 1800"></label>
+     <label class="fld"><span>Follow-up price (₹)</span><input name="q9_follow" inputmode="numeric" placeholder="e.g. 900"></label></div>
+     <textarea name="q9_note" rows="2" placeholder="Price abroad, report-only review price, split between doctor and platform"></textarea></li>
+    <li class="r"><b>Languages you consult in</b>
+     <div class="ch"><label><input type="checkbox" name="q10" value="English">English</label><label><input type="checkbox" name="q10" value="Hindi">Hindi</label><label><input type="checkbox" name="q10" value="Punjabi">Punjabi</label><label><input type="checkbox" name="q10" value="Garhwali">Garhwali</label><label><input type="checkbox" name="q10" value="Kumaoni">Kumaoni</label></div>
+     <input name="q10_other" placeholder="Other languages"></li>
+    <li class="r"><b>If a patient needs a procedure, should they be offered an in-person appointment at your hospital?</b><span class="opt">Allowed as information; no referral fees.</span>
+     <div class="ch"><label><input type="radio" name="q11" value="Yes">Yes</label><label><input type="radio" name="q11" value="No">No</label><label><input type="radio" name="q11" value="Need to check with hospital">Need to check with hospital</label></div></li>
+    <li class="r"><b>Who is the human contact for the queue the assistant can't handle?</b>
+     <div class="row2"><label class="fld"><span>Name</span><input name="q12_name"></label><label class="fld"><span>Phone</span><input name="q12_phone" type="tel"></label></div></li>
+    <li class="r"><b>Anything else we should know?</b><span class="opt">Your hospital contract, timings, concerns, ideas.</span>
+     <textarea name="q13" rows="3"></textarea></li>
+   </ol>
+   <div class="send r">
+    <button type="submit" class="btn primary" id="sendBtn">Send answers</button>
+    <button type="button" class="btn" id="dlBtn">Download a copy</button>
+    <button type="button" class="btn" id="waBtn">Share on WhatsApp</button>
+    <p class="status" id="qStatus" role="status" aria-live="polite"></p>
+    <p class="small">"Send answers" sends them straight to Meegrow Labs. If it doesn't work, download a copy or share on WhatsApp and send it to us. You can send again after changing an answer; we read the latest.</p>
+   </div>
+  </form>
  </div>
 </section>
 
@@ -390,6 +455,26 @@ footer{padding:40px 0 70px;color:var(--mute);font-size:15px}
  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)});}
  document.querySelectorAll('.tbl table').forEach(function(t){var h=[].map.call(t.rows[0].cells,function(c){return c.textContent});[].slice.call(t.rows,1).forEach(function(r){[].forEach.call(r.cells,function(c,i){c.setAttribute('data-label',h[i])})})});
+
+ // ---- questions form ----
+ var qf=document.getElementById('qf'),st=document.getElementById('qStatus'),KEY='so-q-draft-v1';
+ var labels={name:'Name',specialty:'Specialty',phone:'Phone',q1:'1. Cases not to book online',q2:'2. Format',q2_note:'2. Note',q3_len:'3. Call length',q3_gap:'3. Gap after call',q4_book:'4. Book at least before',q4_reports:'4. Reports at least before',q5:'5. Prescribing',q5_note:'5. Note',q6:'6. Intake questions and reports',q7_rec:'7. OK to record',q7_send:'7. Patient receives',q8_resched:'8. Free reschedules',q8_refund:'8. Refund if patient cancels under 24 h',q8_note:'8. If doctor cancels',q9_india:'9. Price in India (Rs)',q9_follow:'9. Follow-up price (Rs)',q9_note:'9. Price note',q10:'10. Languages',q10_other:'10. Other languages',q11:'11. Offer in-person appointment',q12_name:'12. Human contact name',q12_phone:'12. Human contact phone',q13:'13. Anything else'};
+ function collect(){var o={};Object.keys(labels).forEach(function(k){var els=qf.elements[k];if(!els)return;if(els.length!==undefined&&els.tagName===undefined){var v=[].filter.call(els,function(e){return e.checked}).map(function(e){return e.value});o[k]=k==='q10'?v:(v[0]||'');}else o[k]=(els.value||'').trim();});return o;}
+ function toText(o){return 'Second Opinion service: answers from '+(o.name||'(no name)')+'\n'+new Date().toLocaleString('en-IN')+'\n\n'+Object.keys(labels).map(function(k){var v=o[k];if(Array.isArray(v))v=v.join(', ');return labels[k]+': '+(v||'-');}).join('\n');}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){}}
+ function restore(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!o)return;Object.keys(o).forEach(function(k){var els=qf.elements[k],v=o[k];if(!els)return;if(els.length!==undefined&&els.tagName===undefined){[].forEach.call(els,function(e){e.checked=Array.isArray(v)?v.indexOf(e.value)>-1:e.value===v});}else els.value=v||'';});}
+ restore();qf.addEventListener('input',save);qf.addEventListener('change',save);
+ function msg(t,c){st.textContent=t;st.className='status '+(c||'');}
+ qf.addEventListener('submit',function(ev){ev.preventDefault();var o=collect();
+  if(!o.name){msg('Please add your name at the top, then send.','err');qf.elements.name.focus();return;}
+  if(qf.elements.website.value){msg('Sent. Thank you.','ok');return;}
+  var b=document.getElementById('sendBtn');b.disabled=true;msg('Sending…');
+  fetch('/.netlify/functions/client-answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form:'second-opinion-doctor-questions',name:o.name,answers:o,text:toText(o)})})
+   .then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw new Error(d.error||r.status);msg('Sent. Thank you, '+o.name+'. You can change an answer and send again any time.','ok');})})
+   .catch(function(){msg("Couldn't send from here. Please use Download a copy or Share on WhatsApp and send it to us.",'err');})
+   .finally(function(){b.disabled=false;});});
+ document.getElementById('dlBtn').addEventListener('click',function(){var o=collect(),t=toText(o);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='second-opinion-answers-'+((o.name||'doctor').replace(/[^a-z0-9]+/gi,'-').toLowerCase())+'.txt';document.body.appendChild(a);a.click();a.remove();msg('Downloaded. Send the file to us on WhatsApp or email.','ok');});
+ document.getElementById('waBtn').addEventListener('click',function(){window.open('https://wa.me/?text='+encodeURIComponent(toText(collect())),'_blank','noopener');});
  // journey line fills as you scroll
  var jl=document.getElementById('jl'),fill=jl.querySelector('.fill');
  function upd(){var r=jl.getBoundingClientRect(),h=innerHeight*.7-r.top;fill.style.height=Math.max(0,Math.min(r.height-16,h))+'px';}

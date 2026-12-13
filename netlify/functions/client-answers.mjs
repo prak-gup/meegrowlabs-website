@@ -5,7 +5,7 @@
 import { getStore } from "@netlify/blobs";
 import { createHash, randomUUID } from "node:crypto";
 
-const FORMS = new Set(["au-proofread-desk-questions"]);
+const FORMS = new Set(["au-proofread-desk-questions", "second-opinion-doctor-questions"]);
 const READ_KEY_SHA256 = "f2204ed56f0bf9f8110d99df13791d411388718ece05de3b0a398f00db8e1de3";
 const MAX_BYTES = 64 * 1024;
 
